@@ -6,7 +6,7 @@ The workshop is built around two ideas:
 
 1. **Two setup labs, soup to nuts.** [001](001-where-it-works.md) → [002](002-install.md) tells you whether your cluster can run Substrate, then installs Substrate and kagent Enterprise. You only run setup once.
 
-2. **Independent unit-of-value labs.** Every lab numbered 010 and up states what it needs from the baseline. [010](010-create-an-agent.md) creates one `Harness`, one `AgentTemplate`, and the `Agent` that pairs them, and has its own `## Cleanup` that removes those objects. [020](020-access-control.md) walks the mTLS path the install already uses. It applies nothing. [030](030-oauth-models-mcp-agents.md) adds Keycloak, OIDC, and token propagation, and also has its own `## Cleanup`. [040](040-policy-enforcement.md) builds on 030's Keycloak to apply RBAC, egress, and LLM guardrail policies to one agent, with its own `## Cleanup`.
+2. **Independent unit-of-value labs.** Every lab numbered 010 and up states what it needs from the baseline. [010](010-create-an-agent.md) creates one `Harness`, one `AgentTemplate`, and the `Agent` that pairs them, and has its own `## Cleanup` that removes those objects. [020](020-access-control.md) walks the mTLS path the install already uses. It applies nothing. [030](030-oauth-models-mcp-agents.md) adds Keycloak, OIDC, and token propagation, and also has its own `## Cleanup`. [040](040-policy-enforcement.md) builds on 030's Keycloak to apply RBAC, egress, and LLM guardrail policies to one agent, with its own `## Cleanup`. [050](050-evaluations.md) grades a model downgrade against a golden turn and against rubrics, on the `2026.12.0` baseline it describes, and has its own `## Cleanup`.
 
 Every Helm value, manifest, and command is inline in the lab that uses it. [outcomes.md](outcomes.md) is the POC test plan: the jobs to be done, the evaluation matrix, and what to watch for in the room. That page has no commands.
 
@@ -24,6 +24,7 @@ Every Helm value, manifest, and command is inline in the lab that uses it. [outc
 - [Setup (mandatory)](#setup-mandatory)
 - [Agents](#agents)
 - [Access Control](#access-control)
+- [Evaluations](#evaluations)
 - [Cleanup](#cleanup)
 
 ---
@@ -52,9 +53,15 @@ Every Helm value, manifest, and command is inline in the lab that uses it. [outc
 
 ---
 
+## Evaluations
+
+- [050 - Evaluations](050-evaluations.md) - save a golden turn from a trace, downgrade the agent's model, and grade the new turn on tool calls, on the answer, and against plain-English rubrics. Runs on the `2026.12.0` baseline it describes.
+
+---
+
 ## Cleanup
 
-- [099 - Cleanup](099-cleanup.md) - tear down the baseline (010, 030, and 040 have their own cleanups too)
+- [099 - Cleanup](099-cleanup.md) - tear down the baseline (010, 030, 040, and 050 have their own cleanups too)
 
 ---
 
@@ -75,6 +82,7 @@ Curated paths through subsets of the labs. See [`tracks/`](tracks/):
 - See how Actor traffic is authenticated, and where credentials are injected on the way out
 - Require OIDC tokens to call agents, and send models and MCP servers either the Actor's identity or the caller's
 - Control who can call an agent, where its Actor can connect, and what prompts reach its model
+- Show with scores whether a model, prompt, or tool change broke an agent, before the change reaches users
 
 ## Validated On
 
@@ -88,7 +96,7 @@ Curated paths through subsets of the labs. See [`tracks/`](tracks/):
 | Harness runtime | `ghcr.io/kagent-dev/kagent/golang-adk:1.0.0-alpha14` |
 | PostgreSQL | `docker.io/library/postgres:18.6-alpine3.23` |
 
-The [EKS lab](aws/001-substrate-on-eks.md) has its own validated versions. [030](030-oauth-models-mcp-agents.md) targets kagent Enterprise `1.0.0-rc2` and Substrate `1.0.0-rc.1-76ace06f`, and lists its changes to 002. [040](040-policy-enforcement.md) targets the same baseline, plus Enterprise agentgateway `v2026.10.2` and Gateway API `v1.6.1`.
+The [EKS lab](aws/001-substrate-on-eks.md) has its own validated versions. [030](030-oauth-models-mcp-agents.md) targets kagent Enterprise `1.0.0-rc2` and Substrate `1.0.0-rc.1-76ace06f`, and lists its changes to 002. [040](040-policy-enforcement.md) targets the same baseline, plus Enterprise agentgateway `v2026.10.2` and Gateway API `v1.6.1`. [050](050-evaluations.md) targets kagent Enterprise `2026.12.0`, with agentevals turned on.
 
 ## Repo Layout
 
@@ -103,6 +111,7 @@ kagent-enterprise-substrate/
 ├── 020-access-control.md          # mTLS hops
 ├── 030-oauth-models-mcp-agents.md # OIDC, actorJwt, tokenPassthrough (rc2)
 ├── 040-policy-enforcement.md      # RBAC, EgressPolicy, Enterprise agentgateway guardrail (rc2)
+├── 050-evaluations.md             # golden turn, graders, rubrics, trace replay (2026.12.0)
 ├── 099-cleanup.md                 # full teardown
 ├── aws/
 │   └── 001-substrate-on-eks.md    # EKS: ate-ca mode, Aurora, S3

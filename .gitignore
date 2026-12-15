@@ -32,3 +32,6 @@ agentregistry-enterprise/ar-gke/
 
 
 *agentregistry-enterprise/ar-gke*
+
+# Archived workshop - keep local, do not publish. Matches the directory at any depth.
+agentregistry-enterprise/

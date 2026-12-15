@@ -450,7 +450,7 @@ Expected: three `WORKER_STATE_ACTIVE` workers in pool `kagent-default`, each wit
 
 > **Values that no longer apply.** Carried over from an alpha6 install, these are ignored or rejected: `substrate.enabled` on the CRD chart (the `WorkerPool` CRD now comes from `substrate-crds`), `controller.substrate.ateApiEndpoint` and `atenetRouterURL` (now `config.substrate.apiEndpoint` and `config.substrate.routerUrl`, whose defaults match a release named `substrate` in `ate-system`), and the `otel.*` block (now `config.telemetry` and `config.runtimeDefaults.telemetry`).
 
-> **agentevals is experimental** in this release and stays off. This workshop does not cover it.
+> **agentevals is experimental** in this release and stays off. [050](050-evaluations.md) covers it on `2026.12.0`, where evaluations are generally available.
 
 > **The values above use the built-in demo IdP.** To use your own, create the client-secret and set `enterprise.oidc`:
 
